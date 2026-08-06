@@ -1,0 +1,7 @@
+goal: Verify the Shiplight homepage is reachable
+base_url: https://www.shiplight.ai
+statements:
+  - URL: /
+
+  - VERIFY: The page title contains "Shiplight"
+    js: "await expect(page).toHaveTitle(/Shiplight/i)"

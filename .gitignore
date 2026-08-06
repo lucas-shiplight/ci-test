@@ -1,0 +1,5 @@
+node_modules/
+.shiplight/
+shiplight-report/
+test-results/
+tests/*.yaml.spec.ts
