@@ -1,0 +1,32 @@
+version: 2.1
+
+jobs:
+  e2e:
+    docker:
+      - image: cimg/node:22.14-browsers
+    environment:
+      SHIPLIGHT_REPORT_TO_CLOUD: "1"
+    steps:
+      - checkout
+
+      - run:
+          name: Install dependencies
+          command: npm install
+
+      - run:
+          name: Install Playwright browser
+          command: npx playwright install chromium
+
+      - run:
+          name: Run E2E tests
+          command: npx shiplight test
+
+      - run:
+          name: Upload results to Shiplight
+          command: npx shiplight report
+          when: always
+
+workflows:
+  e2e:
+    jobs:
+      - e2e
